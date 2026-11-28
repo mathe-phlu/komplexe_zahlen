@@ -131,6 +131,8 @@ html,body{margin:0;height:100%;background:var(--papier);color:var(--tinte);font-
 .a-weg li::before{counter-increment:t;content:counter(t);position:absolute;left:0;top:-2px;width:26px;height:26px;border-radius:50%;background:var(--fach);color:#fff;font:500 13px/26px var(--druck);text-align:center}
 .a-weg li:not(:last-child)::after{content:"";position:absolute;left:12px;top:24px;bottom:0;width:2px;background:var(--fach-hell)}
 .a-weg b{font-family:var(--hand);font-weight:400;font-size:20px;color:var(--tinte)}
+.a-weg a{color:inherit;text-decoration:none;border-bottom:1.5px dashed var(--fach)}
+.a-weg a:hover b{color:var(--fach)}
 .a-knoepfe{display:flex;gap:10px;flex-wrap:wrap}
 
 @media (max-width:640px){
@@ -154,15 +156,16 @@ html,body{margin:0;height:100%;background:var(--papier);color:var(--tinte);font-
       so, wie Studierende sie vorfinden, mit allen Videos, Aufgaben, Lösungen und Applets.
       Der Rundgang zeigt die Stellen, auf die es ankommt; dazwischen darf frei geklickt werden.</p>
     <ol class="a-weg">
-      <li><b>Das Material</b> — vier Stationen auf einen Blick</li>
-      <li><b>Station I</b> — Skript, Playliste und Werkstatt: drei Eingänge zu denselben Inhalten</li>
-      <li><b>Die Werkstatt</b> — Video, Aufgabe, Lösung, Applet, Notizblatt</li>
-      <li><b>Der Abschluss</b> — die Station auf einer Seite, Ordnung machen</li>
-      <li><b>Meilenstein und Prüfung</b> — was danach kommt</li>
+      <li><a href="#material" data-anker="material"><b>Das Material</b></a> — vier Stationen auf einen Blick</li>
+      <li><a href="#station" data-anker="station"><b>Station I</b></a> — Skript, Playliste und Werkstatt: drei Eingänge zu denselben Inhalten</li>
+      <li><a href="#werkstatt" data-anker="werkstatt"><b>Die Werkstatt</b></a> — Video, Aufgabe, Lösung, Applet, Notizblatt</li>
+      <li><a href="#abschluss" data-anker="abschluss"><b>Der Abschluss</b></a> — die Station auf einer Seite, Ordnung machen</li>
+      <li><a href="#meilenstein" data-anker="meilenstein"><b>Meilenstein</b></a> und <a href="#pruefung" data-anker="pruefung"><b>Prüfung</b></a> — was danach kommt</li>
     </ol>
     <p style="color:var(--matt);font-size:14px">Gespeichert oder aufgezeichnet wird dabei nichts.</p>
     <div class="a-knoepfe">
       <button class="knopf haupt" id="los">Rundgang beginnen</button>
+      <button class="knopf" data-anker="pruefung">Direkt zur Prüfung</button>
       <button class="knopf" id="frei">Lieber selbst erkunden</button>
     </div>
   </div>
@@ -292,7 +295,7 @@ const ST1 = 'station-1/index.html', E3 = 'lernweg-1/c-ist-abgeschlossen/index.ht
 
 const SCHRITTE = [
   /* ---------- 1 · Das Material ---------- */
-  { teil:0, seite:'index.html', ziel:'.stationen', titel:'Vier Stationen',
+  { teil:0, anker:'material', seite:'index.html', ziel:'.stationen', titel:'Vier Stationen',
     text:`<p>Das ist die Startseite des Materials. Jede Station ist ein Kapitel des Skripts, und jede hat ihre Farbe:</p>
       <ul><li><b>I</b> Komplexe Zahlen — blau</li><li><b>II</b> Komplexe Funktionen — grün</li>
       <li><b>III</b> Komplexe Folgen — ocker</li><li><b>IV</b> Komplexe Potenzen — lila</li></ul>
@@ -300,7 +303,7 @@ const SCHRITTE = [
       <p>Mit «weiter» geht es in Station I hinein.</p>` },
 
   /* ---------- 2 · Station I ---------- */
-  { teil:1, seite:ST1, hin:{von:'index.html', sel:'.stationen a[href*="station-1"]'}, ziel:'.ueberblick', titel:'Hinein in Station I',
+  { teil:1, anker:'station', seite:ST1, hin:{von:'index.html', sel:'.stationen a[href*="station-1"]'}, ziel:'.ueberblick', titel:'Hinein in Station I',
     text:`<p>Station I gliedert sich in <b>vier Kapitel</b>:</p>
       <ul><li>Entdeckung der komplexen Zahlen</li><li>Konstruktion der komplexen Zahlen</li>
       <li>Darstellung der komplexen Zahlen</li><li>Erweiterung der Rechenoperationen</li></ul>
@@ -309,6 +312,12 @@ const SCHRITTE = [
     text:`<p>Die drei Wege führen durch <b>dieselben</b> Inhalte. Unterschiedlich ist nur, wo man anfängt:</p>
       <ul><li><b>Skript</b>: lesen</li><li><b>Playliste</b>: zuschauen</li><li><b>Werkstatt</b>: alles beieinander, Etappe für Etappe</li></ul>
       <p>Wir klicken alle drei der Reihe nach an.</p>` },
+  { teil:1, seite:ST1, ziel:'.rg-ende', titel:'Und am Ende jeder Station',
+    text:`<p>Egal auf welchem Weg: Am Ende der Station stehen drei Dinge.</p>
+      <ul><li><b>Abschluss</b>: die Station auf einer Seite und Ordnung machen mit den Lernzielen</li>
+      <li><b>Meilenstein</b>: gemeinsam in der Gruppe, mit mir</li>
+      <li><b>Prüfung</b>: fünf Aufgaben, mit Aufnahme</li></ul>
+      <p>Im Rundgang sind alle drei von hier aus direkt erreichbar. Weiter geht es zuerst mit den drei Wegen.</p>` },
   { teil:1, seite:'unterlagen/MA02.02_Skript-Kapitel-1_HS26.pdf#page=5', hin:{von:ST1, sel:'.werkzeuge .karte:nth-child(1)'}, ziel:null, titel:'Das Skript',
     text:`<p>Ein Klick auf «Skript» öffnet das Skript der Station als PDF, hier auf Seite 5.</p>
       <ul><li>Der <b>QR-Code am Rand</b> führt zum Video dieses Abschnitts.</li>
@@ -321,7 +330,7 @@ const SCHRITTE = [
       <p style="font-size:13.5px;color:var(--matt)">Im Rundgang erscheint die Playliste gleich hier, damit man nicht herausfällt.</p>` },
 
   /* ---------- 3 · Die Werkstatt ---------- */
-  { teil:2, seite:'lernweg-1/index.html', hin:{von:ST1, sel:'.werkzeuge .karte:nth-child(3)'}, ziel:'.zeitstrahl', titel:'Die Werkstatt',
+  { teil:2, anker:'werkstatt', seite:'lernweg-1/index.html', hin:{von:ST1, sel:'.werkzeuge .karte:nth-child(3)'}, ziel:'.zeitstrahl', titel:'Die Werkstatt',
     text:`<p>Der dritte Weg ist die <b>Werkstatt</b>. Oben liegt die ganze Station als Landkarte: die vier Kapitel, darin die Etappen.</p>
       <ul><li><span class="hand">?</span> zweigt zu einem <b>Hilfevideo</b> ab, für wen es braucht.</li>
       <li><span class="hand">★</span> zweigt zu einem <b>Bonus</b> ab, für wen es mag.</li></ul>
@@ -353,7 +362,7 @@ const SCHRITTE = [
       <p>Das Applet öffnet sich direkt unter dem Video und lässt sich dort bedienen. Es braucht einen Moment, bis es von GeoGebra geladen ist. Wechselt man zur nächsten Aufgabe, wird es wieder weggeräumt.</p>` },
 
   /* ---------- 4 · Der Abschluss ---------- */
-  { teil:3, seite:AB, hin:{von:E8, sel:'a.wegknopf.abschluss'}, ziel:'.abschlussknoepfe', titel:'Am Ende der Station',
+  { teil:3, anker:'abschluss', seite:AB, hin:{von:E8, sel:'a.wegknopf.abschluss'}, ziel:'.abschlussknoepfe', titel:'Am Ende der Station',
     text:`<p>Nach der letzten Etappe kommt der <b>Abschluss</b>. Hier laufen die Wege zusammen:</p>
       <ul><li><b>Station auf einer Seite</b></li><li><b>Meilenstein</b></li><li><b>Prüfung</b></li></ul>
       <p>Darunter kann man Ordnung machen.</p>` },
@@ -367,7 +376,7 @@ const SCHRITTE = [
       <p>Gespeichert wird nur im eigenen Browser. Niemand sonst sieht es.</p>` },
 
   /* ---------- 5 · Meilenstein und Pruefung ---------- */
-  { teil:4, seite:AB, ziel:'.abschlussknoepfe .abschlussknopf:nth-child(2)', titel:'Der Meilenstein',
+  { teil:4, anker:'meilenstein', seite:AB, ziel:'.abschlussknoepfe .abschlussknopf:nth-child(2)', titel:'Der Meilenstein',
     text:`<p>Jede Station schliesst mit einem <b>Meilenstein</b>. Den machen die Studierenden mit mir zusammen, in Gruppen von vier bis fünf. Es ist die Zeit, die wir tatsächlich miteinander verbringen.</p>
       <p>Im Modul führt dieser Knopf zur Terminwahl. Im Rundgang führt er zu einem Beispiel.</p>` },
   { teil:4, seite:'werkstatt/meilenstein_1/index.html', hin:{von:AB, sel:'.abschlussknoepfe .abschlussknopf:nth-child(2)'}, ziel:null, titel:'Ein Beispiel: Meilenstein I',
@@ -376,7 +385,7 @@ const SCHRITTE = [
       <li>Zwei Zahlen als Zeiger: die Ergebnisse der Grundrechenarten abschätzen.</li>
       <li>Die Rechenregeln für ℂ mit denen für die rationalen Zahlen vergleichen.</li></ul>
       ${MEILENSTEIN_PROBE ? '' : '<p class="notiz"><b>Noch zum Ansehen.</b> Selbst ausprobieren lässt er sich, sobald es eine Fassung ohne echtes Gruppenbrett gibt.</p>'}` },
-  { teil:4, seite:'pruefung/station1/index.html?werkstatt', hin:{von:AB, sel:'[data-rg-pruefung]'}, ziel:null, titel:'Ein Blick in die Prüfung',
+  { teil:4, anker:'pruefung', seite:'pruefung/station1/index.html?werkstatt', hin:{von:AB, sel:'[data-rg-pruefung]'}, ziel:null, titel:'Ein Blick in die Prüfung',
     text:`<p>Zu jeder Station gibt es eine <b>Prüfung</b>: eine eigene Seite, fünf Aufgaben zu je drei Punkten, ohne Zeitlimit, mit neuen Zahlen in jedem Durchgang.</p>
       <ul><li>In der echten Prüfung laufen <b>Kamera und Ton</b> mit. Aufgezeichnet wird jeder Schritt auf der Seite, kein Bildschirmvideo.</li>
       <li>Zu jeder Aufgabe kommt eine <b>Erklärfrage</b>. Sie gibt keine Punkte, aber sie ist das eigentliche Tor.</li>
@@ -424,7 +433,30 @@ function seiteZurichten(){
     s.textContent = `.rg-zu{opacity:.38!important;filter:grayscale(.85);cursor:not-allowed!important}`;
     d.head.appendChild(s);
   }
-  const ab = d.querySelector('.abschlussknoepfe');
+  /* Auf der Stationsseite: das Ende der Station gleich mit anbieten
+     (Rike, 28.11.): Wer nur Skript oder Playliste nimmt, kommt sonst
+     nie an Abschluss, Meilenstein und Pruefung vorbei. Nur im
+     Rundgang - die Stationsseite selbst bleibt, wie sie ist. */
+  const ueb = d.querySelector('.ueberblick');
+  if (ueb && d.querySelector('.werkzeuge') && !d.querySelector('.rg-ende')) {
+    const sec = d.createElement('section');
+    sec.className = 'ueberblick rg-ende';
+    sec.innerHTML = '<h2>Am Ende der Station</h2><div class="abschlussknoepfe" data-rundgang="1"></div>';
+    /* Ziele als Eigenschaft gesetzt, nicht als Text im Markup: Die
+       Verweisprobe liest sonst den Platzhalter als toten Verweis. */
+    [['lernweg-1/abschluss/index.html', 'Abschluss', 'Die Station auf einer Seite, Ordnung machen'],
+     ['werkstatt/meilenstein_1/index.html', 'Meilenstein', 'Mit mir in der Gruppe — hier ein Beispiel'],
+     ['pruefung/station1/index.html?werkstatt', 'Prüfung', 'Fünf Aufgaben, mit Aufnahme — hier in der Ansichtsfassung']
+    ].forEach(([ziel, name, was]) => {
+      const k = d.createElement('a'); k.className = 'abschlussknopf';
+      k.href = BASIS_ABS + ziel;
+      if (name === 'Prüfung') k.dataset.rgPruefung = '1';
+      k.innerHTML = '<b>' + name + '</b><span>' + was + '</span>';
+      sec.lastChild.appendChild(k);
+    });
+    ueb.after(sec);
+  }
+  const ab = d.querySelector('.abschlussknoepfe:not([data-rundgang])');
   if (ab && !ab.dataset.rundgang) {
     ab.dataset.rundgang = '1';
     const m = [...ab.querySelectorAll('a.abschlussknopf')].find(a => /meilenstein/.test(a.getAttribute('href') || ''));
@@ -550,7 +582,7 @@ async function gehe(n, mitWeg){
   if (n < 0 || n >= SCHRITTE.length) return;
   const mein = ++lauf;
   nr = n; zeigen(); lichtAus();
-  history.replaceState(null, '', '#' + (nr + 1));
+  history.replaceState(null, '', '#' + (SCHRITTE[nr].anker || (nr + 1)));
   const s = SCHRITTE[nr], ziel = pfadVon(s.seite);
   try {
     if (mitWeg && s.hin) {
@@ -654,7 +686,17 @@ document.addEventListener('keydown', e => {
 /* #7 in der Adresse springt direkt zu Schritt 7 - zum Zeigen einzelner
    Stellen, etwa im Artikel. Sonst liegt hinter dem Anfangsblatt die
    Startseite. */
-const sprung = parseInt(location.hash.slice(1), 10);
+/* Feste Sprungadressen (28.11.): #pruefung, #abschluss, #meilenstein,
+   #werkstatt, #station, #material. Die Namen bleiben, auch wenn sich
+   Schrittnummern verschieben - sie duerfen gedruckt werden. */
+const ankerNr = (a) => SCHRITTE.findIndex(x => x.anker === a) + 1;
+document.querySelectorAll('[data-anker]').forEach(b => b.addEventListener('click', e => {
+  e.preventDefault();
+  $('anfang').hidden = true; $('fuehrer').classList.remove('weg');
+  gehe(ankerNr(b.dataset.anker) - 1);
+}));
+const roh = decodeURIComponent(location.hash.slice(1));
+const sprung = /^\d+$/.test(roh) ? parseInt(roh, 10) : ankerNr(roh);
 if (sprung >= 1 && sprung <= SCHRITTE.length) {
   $('anfang').hidden = true; $('fuehrer').classList.remove('weg'); gehe(sprung - 1);
 } else {
