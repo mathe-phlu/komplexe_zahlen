@@ -281,19 +281,6 @@ a:focus-visible .kachel, a:focus-visible .material,
 }
 .aktuelles > h2 .nadel { margin-right: .35rem; }
 
-/* **Unter der Pinnwand, leise** (Rike ueber Paul, 04.12.2026): die
-   Evaluation -- erreichbar, aber nicht auffallend. Graue Kleinschrift
-   wie die Unterzeilen der Zettel; unterstrichen erst beim Darueberfahren. */
-.unter-pinnwand {
-  display: inline-block;
-  margin: .75rem 0 0 .5rem;
-  font-size: .833rem;                     /* 10 pt */
-  color: var(--grau);
-  text-decoration: none;
-}
-.unter-pinnwand:hover,
-.unter-pinnwand:focus-visible { text-decoration: underline; color: var(--material-tief); }
-
 .zettel {
   display: block;
   padding: .875rem 1.25rem;
